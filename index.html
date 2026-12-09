@@ -14,6 +14,13 @@
   <main id="app"></main>
   <footer>Suidae · wild &amp; domestic pigs of the world</footer>
 </div>
+  <div id="welcome" class="modal" role="dialog" aria-modal="true" aria-labelledby="wt">
+  <div class="modal-box">
+    <div class="modal-pic">🐷</div>
+    <h2 id="wt">Welcome to the piggy family</h2>
+    <button class="btn" id="wc">Oink! Let’s go</button>
+  </div>
+</div>
 <script>
 const S={
 boar:{n:"Wild boar",l:"Sus scrofa",e:"🐗",s:"Least Concern",r:"Europe, Asia, North Africa; introduced widely",w:"50–200 kg",
@@ -98,6 +105,11 @@ q.addEventListener("input",()=>{
  res.innerHTML=hits.length?hits.map(x=>`<a href="${x.h}">${x.n} <small>${x.sub}</small></a>`).join(""):`<a style="pointer-events:none">No results 🐷</a>`;
 });
 addEventListener("hashchange",route);route();
+const wm=document.getElementById("welcome");
+const closeWelcome=()=>{wm.hidden=true};
+document.getElementById("wc").onclick=closeWelcome;
+wm.addEventListener("click",e=>{if(e.target===wm)closeWelcome()});
+addEventListener("keydown",e=>{if(e.key==="Escape")closeWelcome()});
 </script>
 </body>
 </html>
